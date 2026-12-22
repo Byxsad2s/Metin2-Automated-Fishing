@@ -1,0 +1,194 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Runtime output: best-effort crops of unrecognised inventory items
+# (saved next to the EXE / repo root by interface.inventory_runner).
+inventory_unknowns/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ===================================================================
+#  Projektspezifisch (Metin2 Fishing Bot)
+# ===================================================================
+# Build-/Installer-Ausgaben (regenerierbar -> NICHT ins Repo):
+dist_onefile/
+dist_check/
+installer_output/
+# OCR-/Lagerfeuer-Test-Screenshots: lokale Ground-Truth-Fixtures fuer
+# test_fishing_chat / test_inventory_campfire (skippen ohne sie sauber).
+# Bewusst NICHT ins OEFFENTLICHE Repo: voller Spiel-Screenshot inkl.
+# Charaktername. Die DARAUS abgeleiteten Glyph-Templates (fishing_chat_templates/,
+# campfire_templates/, klein, ohne Namen) sind committed + werden gebundelt.
+FischOCR/
+config.json.bak*
+# Debug-Captures des Live-Spielfensters (Kalibrierung) -- enthalten den Spiel-
+# Screenshot des Nutzers; lokale Test-Fixtures, NICHT ins oeffentliche Repo.
+live_capture.png
+live_chat_ruler.png
+# Laufzeit-erzeugte Dateien (Strategie-Cache / Einstellungen / Diagnose):
+trained_V.npy
+config.json
+stats.json
+stats.json.tmp
+# Telemetrie-Server: lokale Secrets + sqlite-DB (nie committen):
+server/.env
+*.db
+*.db-wal
+*.db-shm
+# Die generische Python-Regel oben ignoriert *.spec -- unsere beiden
+# PyInstaller-Specs sind aber handgepflegter, ESSENZIELLER Quellcode:
+!Metin2FishBot.spec
+!Metin2FishBot_onefile.spec
+dist_release/
+dist_speed/
+dist_v112/
+dist_v113/
+grid_lock.json
+NOTES.md
+dist_v115/
+dist_v116/
+dist_v117/
+# Versionierte Build-Ausgaben generisch ignorieren (frischer distpath pro Build
+# gegen Datei-Lock der laufenden EXE) -> deckt dist_v130, dist_v131, ... ab.
+dist_v*/
+
+# Release-Kopie der EXE im Repo-Wurzelverzeichnis. Jedes Release erzeugt sie neu
+# (die EXE MUSS beim Upload exakt so heissen -- updater.PORTABLE_ASSET_NAME),
+# danach ist sie Wegwerfprodukt. dist/ ist bereits ignoriert, diese Kopie lag
+# aber daneben und waere bei einem 'git add .' als ~87 MB Binary im Verlauf
+# gelandet.
+Metin2MultiTool-Portable.exe
+
+# Autopilot-Session-Scaffolding (nicht versionieren)
+.autopilot/
+
+# Lokale Laufzeitdaten des Abbau-Bots (Aufnahmen, Chat-Screenshot, Einstellungen)
+/mining_record_*.jsonl
+/mining_chat_lernen_*.jsonl
+/mining_chat_roi.png
+/mining_chat.json
