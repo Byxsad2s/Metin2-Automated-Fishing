@@ -24,7 +24,7 @@ jobs:
       - name: Abhaengigkeiten installieren
         run: |
           pip install --prefer-binary -r requirements.txt
-          pip install --prefer-binary pytest
+          pip install --prefer-binary pytest pytest-timeout
 
       - name: Tests
         # pytest statt 'unittest discover': Teile der Suite (z.B. seher) sind
@@ -34,4 +34,4 @@ jobs:
         # lokal gruen ist, plus die GUI-Tests (customtkinter via requirements;
         # Windows-Runner hat Desktop -> test_gui_smoke laeuft real und faengt
         # App-Start-/Rail-Regressionen wie den v1.2.6-KeyError).
-        run: python -m pytest tests -q
+        run: python -m pytest tests -q -ra --durations=5 --timeout=300 --timeout-method=thread

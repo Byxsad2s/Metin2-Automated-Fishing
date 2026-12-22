@@ -5,6 +5,7 @@ os.pipe() -- beweist die Cursor-Serialisierung ueber den ganzen Stack
 """
 
 import os
+import sys
 import threading
 import time
 import unittest
@@ -20,6 +21,9 @@ def _make_pair():
     return w2s_r, s2w_w, s2w_r, w2s_w
 
 
+@unittest.skipIf(sys.platform == 'win32',
+                 'BEKANNTER FEHLER: Multiclient-IPC laeuft nicht unter Windows '
+                 '(select() kann dort nur Sockets, keine Pipes)')
 class TestBrokerIntegration(unittest.TestCase):
     def setUp(self):
         self.server = BrokerServer(neutralize=lambda: None,

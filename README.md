@@ -120,8 +120,8 @@ states you assign: keep, grill at a campfire, or throw away.
 **Multiclient** — one to four clients in parallel, each in its own mode. To bind
 a client to a window, press "Mark window" and click the real game window; a
 short flash confirms which one was taken. The single physical mouse is shared
-through a lease broker so two clients never move it at once. _(Wired and
-unit-tested; the live multi-window run still wants verification.)_
+through a lease broker so two clients never move it at once. _(**Does not work on Windows yet:** the
+connection between the processes only works on Linux so far. Use one client.)_
 
 **The interface** — one window, one big START/STOP button, a live log, and every
 setting persisted. Two colour worlds: light (default) and the earlier dark one,

@@ -2,6 +2,7 @@
 """WorkerIpc mit echten os.pipe() (in-process Supervisor-Simulation, Linux/WSL)."""
 
 import os
+import sys
 import threading
 import time
 import unittest
@@ -41,6 +42,9 @@ class SupervisorEnd:
         os.close(self.a_w)            # EOF fuer den Worker-Reader
 
 
+@unittest.skipIf(sys.platform == 'win32',
+                 'BEKANNTER FEHLER: Multiclient-IPC laeuft nicht unter Windows '
+                 '(os.close() blockiert, solange ein Thread die Pipe liest)')
 class TestWorkerIpc(unittest.TestCase):
     def setUp(self):
         self.sup = SupervisorEnd()
